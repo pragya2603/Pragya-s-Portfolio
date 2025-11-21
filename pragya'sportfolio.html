@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pragya Agarwal Portfolio</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #042d04;
+    overflow-x: hidden;
+    color: #aaffaa;
+  }
+  #welcome {
+    position: fixed; top:0; left:0;
+    width: 100vw; height: 100vh;
+    background: linear-gradient(135deg, #116611, #224422);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 100;
+    color: #aaffaa;
+    animation: fadeOut 1s ease forwards;
+    animation-delay: 3s;
+  }
+  #welcome.show {
+    animation: fadeIn 1s ease forwards;
+  }
+  @keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; visibility: hidden;}
+    to {opacity: 1; visibility: visible;}
+  }
+  #welcome h1 {
+    font-size: 4rem;
+    text-shadow: 0 0 20px #00cc00aa;
+  }
+  #welcome p {
+    font-size: 2rem;
+    margin-top: 12px;
+    font-style: italic;
+  }
+  #main-bg {
+    width: 100vw; height: 100vh;
+    object-fit: cover;
+    position: fixed; top: 0; left: 0;
+    z-index: 0;
+    filter: brightness(0.6);
+    user-select:none;
+    display:none;
+  }
+  #tooltip {
+    position: fixed;
+    background: rgba(0,100,0,0.85);
+    color: #d0f0d0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    pointer-events: none;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00cc00aa;
+    transition: opacity 0.3s;
+    opacity: 0;
+    z-index: 10;
+  }
+  area { cursor: pointer; outline: none; }
+  area[alt="Contact"]:hover {
+    outline: 2px solid #66ff66;
+    cursor: pointer;
+  }
+  #sections {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 80vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: rgba(15, 40, 15, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 0 20px #008000cc;
+    padding: 24px 32px;
+    font-size: 18px;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 20;
+    perspective: 600px;
+    color: #aaffaa;
+  }
+  #sections.show {
+    display: block;
+    animation: fadeInScale 0.5s ease forwards;
+  }
+  @keyframes fadeInScale {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7) rotateX(20deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+    }
+  }
+  #close-btn {
+    float: right;
+    font-size: 22px;
+    font-weight: bold;
+    color: #66ff66;
+    cursor: pointer;
+    user-select:none;
+  }
+  #close-btn:hover { color: #bbffbb; }
+  #effects {
+    position: fixed;
+    top:0; left:0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+  }
+  .raindrop {
+    position: absolute;
+    background: #a0d8ffcc;
+    bottom: 100%;
+    border-radius: 50%;
+    animation-name: fall;
+    animation-timing-function: linear;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+  }
+  .leaf {
+    position: absolute;
+    background: #228822cc;
+    width: 20px; height: 10px;
+    border-radius: 50% / 100%;
+    filter: drop-shadow(0 0 2px #145a14);
+    animation-name: drift;
+    animation-iteration-count: infinite;
+  }
+  @keyframes drift {
+    0% {
+      transform: translateX(0) translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(80px) translateY(90vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+    color: #aaffaa;
+    text-shadow: 0 0 10px #00bb00;
+  }
+  p, ul {
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  ul {
+    list-style-type: square;
+    padding-left: 20px;
+  }
+  a {
+    color: #66dd66;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  #main-bg:hover {
+    filter: brightness(0.8);
+    transition: filter 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<div id="welcome" class="show">
+  <h1>Pragya Agarwal</h1>
+  <p>Computer Science Engineering Student</p>
+  <p>Welcome to my Portfolio</p>
+</div>
+
+<img src="https://i.pinimg.com/736x/56/b9/dc/56b9dcc48cbbc7be476a1ffa1791c76a.jpg" usemap="#portfolio-map" id="main-bg" alt="Nature Background" />
+
+<div id="tooltip"></div>
+
+<map name="portfolio-map">
+  <area shape="rect" coords="0,0,368,368" href="javascript:void(0);" alt="About Me" data-section="about" />
+  <area shape="rect" coords="368,0,736,368" href="javascript:void(0);" alt="Education" data-section="education" />
+  <area shape="rect" coords="0,368,368,736" href="javascript:void(0);" alt="Skills" data-section="skills" />
+  <area shape="rect" coords="368,368,736,736" href="javascript:void(0);" alt="Projects" data-section="projects" />
+  <area shape="rect" coords="370,370,740,740" href="javascript:void(0);" alt="Contact" data-section="contact" />
+</map>
+
+<div id="sections">
+  <span id="close-btn">&times;</span>
+  <div id="content"></div>
+</div>
+
+<div id="effects"></div>
+
+<audio id="rain-sound" src="C:\Users\Pragya Agarwal\Downloads\dripping-water-in-cave-114694.mp3" loop></audio>
+
+<script>
+  const welcome = document.getElementById('welcome');
+  const mainBg = document.getElementById('main-bg');
+  const tooltip = document.getElementById('tooltip');
+  const areas = document.querySelectorAll('area');
+  const sections = document.getElementById('sections');
+  const content = document.getElementById('content');
+  const closeBtn = document.getElementById('close-btn');
+  const rainSound = document.getElementById('rain-sound');
+  const effects = document.getElementById('effects');
+
+  const sectionData = {
+    about: `<h2>About Me - Pragya Agarwal</h2>
+      <p>I am a proactive first-year B.Tech CSE student focused on building a comprehensive technical foundation across multiple domains. I am driven by the process of learning new technologies and applying them to practical problems, aiming for clear and efficient implementations.</p>`,
+    education: `<h2>Education</h2>
+      <ul>
+        <li>10th - 2022-2023, CBSE</li>
+        <li>12th - 2024-2025, CBSE</li>
+        <li>Currently (2025-present) B.Tech CSE, IGDTUW</li>
+        <li>IIT Madras - BS Degree in Data Science and Applications</li>
+      </ul>`,
+    skills: `<h2>Skills</h2>
+      <ul>
+        <li>Microsoft Excel and PowerPoint</li>
+        <li>C, JavaScript, SQL, CSS, HTML, Python</li>
+        <li>MongoDB</li>
+      </ul>`,
+    projects: `<h2>Projects</h2>
+      <ul>
+        <li>Simple Calculator and Restaurant Billing System - C Language</li>
+        <li>To-Do App - HTML, CSS (WAD Project)</li>
+      </ul>`,
+    contact: `<h2>Contact</h2>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/pragya-agarwal-30b87a370/" target="_blank" rel="noopener">linkedin.com/in/pragyaagarwal</a></p>
+      <p>Phone: 7417109337</p>
+      <p>Email: pragyaagarwal230@example.com</p>`
+  };
+
+  // Tooltip show/hide
+  function showTooltip(e) {
+    const alt = e.target.alt;
+    if (alt) {
+      tooltip.textContent = alt;
+      tooltip.style.opacity = 1;
+      const x = e.pageX + 15;
+      const y = e.pageY + 15;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+    }
+  }
+  function hideTooltip() {
+    tooltip.style.opacity = 0;
+  }
+
+  // Setup clickable areas
+  areas.forEach(area => {
+    area.addEventListener('click', () => {
+      const section = area.dataset.section;
+      if (section && sectionData[section]) {
+        content.innerHTML = sectionData[section];
+        sections.classList.add('show');
+        playClickSound();
+      }
+    });
+    area.addEventListener('mousemove', showTooltip);
+    area.addEventListener('mouseleave', hideTooltip);
+  });
+
+  closeBtn.onclick = () => {
+    sections.classList.remove('show');
+  };
+
+  // Homepage load with intro splash and sound
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      welcome.style.opacity = '0';
+      setTimeout(() => {
+        welcome.style.display = 'none';
+        mainBg.style.display = 'block';
+        rainSound.volume = 0.2;
+        rainSound.play().catch(() => {});
+      }, 1000);
+    }, 3000); // 3 seconds splash
+  });
+
+  // Play click sound effect
+  function playClickSound() {
+    const click = new Audio('https://freesound.org/data/previews/341/341695_6267717-lq.mp3');
+    click.volume = 0.3;
+    click.play();
+  }
+
+  // Rain drops creation
+  function createRaindrops() {
+    for (let i = 0; i < 30; i++) {
+      const drop = document.createElement('div');
+      drop.classList.add('raindrop');
+      const size = Math.random() * 3 + 2 + 'px';
+      drop.style.width = size;
+      drop.style.height = size;
+      drop.style.left = Math.random() * window.innerWidth + 'px';
+      drop.style.animationDuration = (Math.random() * 2 + 1) + 's';
+      drop.style.opacity = Math.random() + 0.5;
+      drop.style.animationDelay = (Math.random() * 5) + 's';
+      effects.appendChild(drop);
+    }
+  }
+
+  // Leaves creation
+  function createLeaves() {
+    for (let i = 0; i < 10; i++) {
+      const leaf = document.createElement('div');
+      leaf.classList.add('leaf');
+      leaf.style.left = Math.random() * window.innerWidth + 'px';
+      leaf.style.animationDuration = (Math.random() * 10 + 6) + 's';
+      leaf.style.animationDelay = (Math.random() * 10) + 's';
+      effects.appendChild(leaf);
+    }
+  }
+
+  createRaindrops();
+  createLeaves();
+
+  window.addEventListener('resize', () => {
+    effects.innerHTML = '';
+    createRaindrops();
+    createLeaves();
+  });
+</script>
+
+</body>
+</html>
